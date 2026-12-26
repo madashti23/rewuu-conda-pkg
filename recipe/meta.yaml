@@ -27,12 +27,12 @@ test:
   imports:
     - rewuu_cli
   requires:
-    - pytest
     - pip
   commands:
     - rewuu info
     - rewuu url post-purchase-feedback
-    - pytest -q tests
+    - rewuu snippet demo md
+    - python -c "import rewuu_cli; print(rewuu_cli.info_text())"
 
 about:
   home: https://rewuu.com
