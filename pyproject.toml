@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rewuu-cli"
+version = "0.1.0"
+description = "Command-line helper for Rewuu Feedback Forms (AI customer feedback software)"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Rewuu" }]
+keywords = ["feedback", "forms", "cli", "rewuu"]
+
+[project.urls]
+Homepage = "https://rewuu.com"
+Documentation = "https://rewuu.com/help"
+Source = "https://github.com/madashti23/rewuu-conda-pkg"
+
+[project.scripts]
+rewuu = "rewuu_cli.cli:main"
+rewuu-cli = "rewuu_cli.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

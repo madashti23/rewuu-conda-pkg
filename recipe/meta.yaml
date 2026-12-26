@@ -1,0 +1,47 @@
+{% set name = "rewuu-cli" %}
+{% set version = "0.1.0" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  path: ..
+
+build:
+  noarch: python
+  number: 0
+  entry_points:
+    - rewuu = rewuu_cli.cli:main
+  script: {{ PYTHON }} -m pip install . --no-deps --no-build-isolation -vv
+
+requirements:
+  host:
+    - python >=3.8
+    - pip
+    - setuptools >=61
+  run:
+    - python >=3.8
+
+test:
+  imports:
+    - rewuu_cli
+  requires:
+    - pytest
+    - pip
+  commands:
+    - rewuu info
+    - rewuu url post-purchase-feedback
+    - pytest -q tests
+
+about:
+  home: https://rewuu.com
+  dev_url: https://github.com/madashti23/rewuu-conda-pkg
+  doc_url: https://rewuu.com/help
+  license: MIT
+  license_file: LICENSE
+  summary: Command-line helper for Rewuu Feedback Forms (AI customer feedback software)
+  description: |
+    A small command-line helper for Rewuu Feedback Forms - AI customer
+    feedback software. It turns a form shortcode into its canonical URL and
+    into ready-to-paste embed snippets, and prints the product links.

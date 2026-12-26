@@ -1,0 +1,48 @@
+name: build-conda-package
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up micromamba
+        uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: build
+          channels: conda-forge
+          create-args: >-
+            python=3.11
+            conda-build
+            pytest
+
+      - name: Run unit tests
+        shell: bash -el {0}
+        run: pytest -q tests
+
+      - name: Build conda package
+        shell: bash -el {0}
+        run: |
+          mkdir -p "$RUNNER_TEMP/conda-bld"
+          conda build recipe \
+            -c conda-forge \
+            --output-folder "$RUNNER_TEMP/conda-bld" \
+            --no-anaconda-upload
+          find "$RUNNER_TEMP/conda-bld" -maxdepth 3 -type f
+
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rewuu-cli-0.1.0-conda
+          path: |
+            ${{ runner.temp }}/conda-bld/noarch/rewuu-cli-0.1.0-*.tar.bz2
+            ${{ runner.temp }}/conda-bld/noarch/rewuu-cli-0.1.0-*.conda
+          if-no-files-found: error
